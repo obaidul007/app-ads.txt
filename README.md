@@ -72,6 +72,40 @@ npm test           # jest — unit tests for qr + payload logic
 npm run export:web # build the static web bundle
 ```
 
+## Running on your phone
+
+Everything the app currently imports is Expo Go–compatible, so there are two
+ways onto a device — no local Android SDK needed for either.
+
+### Fastest: Expo Go (no build)
+
+1. Install **Expo Go** from the Play Store / App Store.
+2. On a machine with this repo: `npm install`, then `npx expo start --tunnel`.
+3. Scan the QR code with Expo Go (Android) or the Camera app (iOS).
+
+Good for instant testing. The generator and scan-from-image both work here.
+
+### Installable APK: EAS Build (cloud)
+
+Produces a real `.apk` you can sideload — built in Expo's cloud, so no Android
+SDK is required on your machine.
+
+```bash
+npm install -g eas-cli      # or use: npx eas-cli@latest <cmd>
+eas login                   # your free Expo account
+eas init                    # links the project; for this dynamic app.config.ts
+                            # it prints an extra.eas.projectId to paste in
+eas build -p android --profile preview
+```
+
+When the build finishes, EAS shows a QR code and a download URL. Open it on the
+phone, download the APK, and tap it to install (Android will ask you to allow
+installing from this source). The `preview` profile in `eas.json` is configured
+to output an APK rather than an app bundle for exactly this.
+
+> A standalone APK is required because the app uses native modules
+> (camera, SQLite); it cannot be delivered as a plain web download.
+
 ## Roadmap
 
 - **v1.1** — logo embedding (forced level H), rounded modules, gradient fills.
