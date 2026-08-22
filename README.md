@@ -19,12 +19,17 @@ implements the **generator** and **scan-from-image**:
   plain-language guidance, a quiet-zone toggle, a **contrast warning** when a
   colour pair won't scan, a **capacity warning** as the payload nears the limit,
   and **PNG download on web**.
+- **Live camera scan (§5)** — a full-bleed viewfinder with a reticle, a torch
+  toggle, and a haptic tap the moment a code locks. Native uses `expo-camera`
+  barcode scanning; web drives `getUserMedia` + jsQR frame decoding. The
+  reticle animation is suppressed under reduce-motion.
 - **Scan from image (§5)** — pick a photo or screenshot and decode it
-  on-device (jsQR on web, `expo-camera` `scanFromURLAsync` on native). The
-  result is **classified** (URL, Wi-Fi, contact, calendar, geo, phone/SMS,
-  payment, text), the obvious action is offered first, and the raw text is
-  always shown. Scanned links are **never auto-opened**: the domain is shown in
-  full and punycode / lookalike characters are flagged.
+  on-device (jsQR on web, `expo-camera` `scanFromURLAsync` on native).
+- Both scan paths feed one pipeline: the result is **classified** (URL, Wi-Fi,
+  contact, calendar, geo, phone/SMS, payment, text), the obvious action is
+  offered first, and the raw text is always shown. Scanned links are **never
+  auto-opened**: the domain is shown in full and punycode / lookalike
+  characters are flagged.
 - **History (§7)** — every generated and scanned code is stored in on-device
   SQLite, capped at 500 rows (oldest non-favourited pruned first). Nothing
   leaves the device.
@@ -34,8 +39,9 @@ implements the **generator** and **scan-from-image**:
 
 ### Scaffolded but deferred
 
-- Live camera scanning — viewfinder, torch, haptics, multi-code selection (Phase 4).
 - Native save-to-gallery and share sheet (Phase 3).
+- Multi-code-in-frame selection (a live-camera refinement) — the current
+  scanner locks on the first code it reads.
 
 ## Architecture (plan §3)
 
